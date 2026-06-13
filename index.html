@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Chat</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <button id="newChatBtn" class="new-chat-btn">+ New chat</button>
+
+          <div class="sidebar-section">
+            <h2>Conversations</h2>
+            <div id="chatList" class="chat-list"></div>
+          </div>
+
+          <div class="sidebar-section">
+            <h2>Quick prompts</h2>
+            <button class="sidebar-action" onclick="setQuickPrompt('Summarize the last meeting notes')">
+              Summarize notes
+            </button>
+            <button class="sidebar-action" onclick="setQuickPrompt('Write a professional introduction message for an app')">
+              Write intro text
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-mark">LLM</div>
+            <div>
+              <h1>LLM Chatbot</h1>
+              <p>chats are saved in your browser</p>
+            </div>
+          </div>
+          <div class="topbar-status">
+            <span id="status" class="status ready">Ready</span>
+            <span id="messageCount" class="message-count"></span>
+          </div>
+        </header>
+
+        <section id="chatBox" class="chat-box">
+          <div class="welcome-message">
+            <h2>Welcome</h2>
+            <p>Start a new chat or choose a saved conversation from the sidebar.</p>
+          </div>
+        </section>
+
+        <form id="chatForm" class="input-area">
+          <textarea
+            id="userInput"
+            class="chat-input"
+            rows="1"
+            placeholder="Send a message... (Shift + Enter for new line)"
+            autocomplete="off"
+          ></textarea>
+          <button id="sendBtn" class="send-btn" type="button">
+            Send
+          </button>
+        </form>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="chat.js"></script>
+  </body>
+</html>
